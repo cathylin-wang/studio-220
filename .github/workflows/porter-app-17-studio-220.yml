@@ -1,0 +1,29 @@
+"on":
+    push:
+        branches:
+            - main
+name: Deploy to studio-220
+jobs:
+    porter-deploy:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+            - name: Set Github tag
+              id: vars
+              run: echo "sha_short=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+            - name: Setup porter
+              uses: porter-dev/setup-porter@v0.2.0
+            - name: Deploy stack
+              timeout-minutes: 30
+              run: porter apply
+              env:
+                PORTER_APPLICATION_ID: d4422e37-be80-43d5-a1c1-fe7002233f8b
+                PORTER_CLUSTER: "17"
+                PORTER_DEPLOYMENT_TARGET_ID: 748ffc9a-6aed-40f4-b30b-71e09413234d
+                PORTER_HOST: https://dashboard.staging-porter.run
+                PORTER_PROJECT: "14"
+                PORTER_TAG: ${{ steps.vars.outputs.sha_short }}
