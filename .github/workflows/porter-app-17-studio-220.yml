@@ -21,7 +21,7 @@ jobs:
               timeout-minutes: 30
               run: porter apply
               env:
-                PORTER_APPLICATION_ID: d4422e37-be80-43d5-a1c1-fe7002233f8b
+                PORTER_APPLICATION_ID: f72cb8f5-6c2b-4dd4-9e5c-beb671e76423
                 PORTER_CLUSTER: "17"
                 PORTER_DEPLOYMENT_TARGET_ID: 748ffc9a-6aed-40f4-b30b-71e09413234d
                 PORTER_HOST: https://dashboard.staging-porter.run
